@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student dashboard demonstration built with HTML5, CSS3 and vanilla JavaScript.">
+  <meta name="theme-color" content="#101827">
+  <title>Student Dashboard | HTML5, CSS3 & JavaScript Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      background: #f3f6fb;
+      color: #172033;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .site-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 1rem max(5vw, 1rem);
+      color: #fff; background: #101827;
+    }
+    .brand { font-size: 1.1rem; font-weight: 800; letter-spacing: .03em; }
+    .site-nav { display: flex; gap: 1.25rem; color: #cbd5e1; font-size: .9rem; }
+    .site-nav a:hover, .site-nav a:focus-visible { color: #fff; }
+    main { width: min(1100px, 90%); margin: 2.5rem auto; }
+    .intro { display: flex; justify-content: space-between; gap: 1.5rem; align-items: end; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .muted { color: #667085; }
+    .eyebrow { color: #5268d8; font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+    .card { padding: 1.25rem; border: 1px solid #e3e8f1; border-radius: 16px; background: #fff; box-shadow: 0 8px 25px #1720330a; }
+    .stat-number { display: block; margin-top: .4rem; font-size: 1.8rem; font-weight: 800; }
+    .content-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 1rem; }
+    h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .8rem .5rem; border-bottom: 1px solid #edf0f5; }
+    th { color: #667085; font-size: .8rem; }
+    .status { display: inline-block; padding: .25rem .6rem; border-radius: 99px; background: #e8f7ee; color: #197444; font-size: .78rem; }
+    .task-form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    input { width: 100%; min-width: 0; padding: .75rem; border: 1px solid #cbd5e1; border-radius: 9px; }
+    input:focus { outline: 3px solid #5268d833; border-color: #5268d8; }
+    button { padding: .75rem 1rem; border: 0; border-radius: 9px; color: #fff; background: #5268d8; cursor: pointer; }
+    button:hover { background: #4054bd; }
+    button:focus-visible { outline: 3px solid #172033; outline-offset: 2px; }
+    .task-list { display: grid; gap: .6rem; padding: 0; list-style: none; }
+    .task-list li { display: flex; justify-content: space-between; gap: .75rem; padding: .7rem; border-radius: 9px; background: #f5f7fb; }
+    .task-list li.done span { color: #8992a3; text-decoration: line-through; }
+    .task-list li button { padding: .35rem .6rem; background: #64748b; font-size: .78rem; }
+    .message { min-height: 1.25rem; color: #b42318; font-size: .85rem; }
+    footer { padding: 1.5rem; text-align: center; color: #667085; font-size: .85rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 720px) {
+      .site-header, .intro { align-items: flex-start; flex-direction: column; }
+      .site-nav { flex-wrap: wrap; }
+      .stats { grid-template-columns: 1fr; }
+      .content-grid { grid-template-columns: 1fr; }
+      table { font-size: .88rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .card { transition: transform .18s ease, box-shadow .18s ease; }
+      .card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px #17203312; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Student Hub home">STUDENT HUB</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#courses">Courses</a>
+      <a href="#tasks">Tasks</a>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="intro" id="overview" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Learning workspace</p>
+        <h1 id="page-title">Student dashboard</h1>
+        <p class="muted">A simple front-end demonstration using semantic HTML, responsive CSS and JavaScript.</p>
+      </div>
+      <p class="muted" id="today"></p>
+    </section>
+    <section class="stats" aria-label="Learning summary">
+      <article class="card">
+        <span class="muted">Enrolled courses</span>
+        <strong class="stat-number">04</strong>
+      </article>
+      <article class="card">
+        <span class="muted">Completed lessons</span>
+        <strong class="stat-number">18</strong>
+      </article>
+      <article class="card">
+        <span class="muted">Learning progress</span>
+        <strong class="stat-number">72%</strong>
+      </article>
+    </section>
+    <div class="content-grid">
+      <section class="card" id="courses" aria-labelledby="courses-title">
+        <h2 id="courses-title">Current courses</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Course</th><th scope="col">Progress</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SQL Fundamentals</td><td>80%</td><td><span class="status">In progress</span></td></tr>
+            <tr><td>Web Development</td><td>65%</td><td><span class="status">In progress</span></td></tr>
+            <tr><td>Python Basics</td><td>100%</td><td><span class="status">Completed</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="card" id="tasks" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Personal task list</h2>
+        <form class="task-form" id="task-form">
+          <label for="task-input" class="visually-hidden">New task</label>
+          <input id="task-input" name="task" type="text" maxlength="80" placeholder="Enter a task" required>
+          <button type="submit">Add</button>
+        </form>
+        <p class="message" id="form-message" role="status" aria-live="polite"></p>
+        <ul class="task-list" id="task-list">
+          <li><span>Practise SQL joins</span><button type="button" aria-label="Mark Practise SQL joins as done">Done</button></li>
+          <li><span>Review HTML semantic tags</span><button type="button" aria-label="Mark Review HTML semantic tags as done">Done</button></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>HTML5 provides structure · CSS3 controls presentation · JavaScript adds interaction.</p>
+  </footer>
+  <script>
+    'use strict';
+
+    // Display today's date using the browser's built-in Date API.
+    const todayElement = document.querySelector('#today');
+    todayElement.textContent = new Intl.DateTimeFormat('en-IN', {
+      dateStyle: 'full'
+    }).format(new Date());
+
+    // Add tasks without reloading the page.
+    const form = document.querySelector('#task-form');
+    const input = document.querySelector('#task-input');
+    const list = document.querySelector('#task-list');
+    const message = document.querySelector('#form-message');
+
+    function createTask(taskText) {
+      const item = document.createElement('li');
+      const label = document.createElement('span');
+      const button = document.createElement('button');
+
+      label.textContent = taskText;
+      button.type = 'button';
+      button.textContent = 'Done';
+      button.setAttribute('aria-label', 'Mark ' + taskText + ' as done');
+
+      button.addEventListener('click', () => {
+        item.classList.toggle('done');
+        button.textContent = item.classList.contains('done') ? 'Undo' : 'Done';
+      });
+
+      item.append(label, button);
+      return item;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const taskText = input.value.trim();
+
+      if (!taskText) {
+        message.textContent = 'Please enter a task before adding it.';
+        input.focus();
+        return;
+      }
+
+      list.append(createTask(taskText));
+      form.reset();
+      message.textContent = 'Task added successfully.';
+      input.focus();
+    });
+
+    // Add the same completion interaction to the sample tasks.
+    list.querySelectorAll('li button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const item = button.closest('li');
+        item.classList.toggle('done');
+        button.textContent = item.classList.contains('done') ? 'Undo' : 'Done';
+      });
+    });
+  </script>
+</body>
+</html>
